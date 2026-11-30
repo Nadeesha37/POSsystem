@@ -18,9 +18,8 @@ import { roleGuard } from './core/role.guard';
 import { ACCESS } from './core/models/user.model';
 import { RolesPermissionsComponent } from './features/roles-permissions/roles-permissions.component';
 import { BranchSettingsComponent } from './features/locations/branch-settings/branch-settings.component';
-import { AddBranchComponent } from './features/locations/add-branch/add-branch.component';
-import { AddDepartmentComponent } from './features/locations/add-department/add-department.component';
 import { UserSettingsComponent } from './features/user-settings/user-settings.component';
+
 
 const routes: Routes = [
 
@@ -71,20 +70,6 @@ const routes: Routes = [
       {
         path: 'locations/branch-settings',
         component: BranchSettingsComponent,
-        canActivate: [roleGuard],
-        data: { roles: ACCESS.locations }
-      },
-
-      {
-        path: 'locations/add-branch',
-        component: AddBranchComponent,
-        canActivate: [roleGuard],
-        data: { roles: ACCESS.locations }
-      },
-
-      {
-        path: 'locations/add-department',
-        component: AddDepartmentComponent,
         canActivate: [roleGuard],
         data: { roles: ACCESS.locations }
       },
