@@ -3,10 +3,11 @@ import { Injectable } from '@angular/core';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable, of } from 'rxjs';
 import { delay, map, tap } from 'rxjs/operators';
-import { AuthUser, Role, UserAccount } from '../models/user.model';
+import { AuthUser, LoginResponse, Role, UserAccount } from '../models/user.model';
 
 const STORAGE_KEY = 'authUser';
-const VALID_ROLES: readonly Role[] = ['Admin', 'Manager', 'Cashier'];
+const TOKEN_STORAGE_KEY = 'accessToken';
+const VALID_ROLES: readonly Role[] = ['Admin', 'Manager', 'Cashier', 'User'];
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -33,20 +34,30 @@ export class AuthService {
 
 
   login(username: string, password: string): Observable<AuthUser> {
-    return this.http.post<UserAccount>('/Login', {
+    return this.http.post<LoginResponse>('/Login', {
       userName: username,
       password
     }).pipe(
-      map(account => this.toAuthUser(account)),
-      tap(user => {
-        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-        this.userSubject.next(user);
-      })
+      map(response => ({
+        token: response.token,
+        user: this.toAuthUser(response.userAccount)
+      })),
+      tap(auth => {
+        sessionStorage.setItem(TOKEN_STORAGE_KEY, auth.token);
+        sessionStorage.setItem(STORAGE_KEY, JSON.stringify(auth.user));
+        this.userSubject.next(auth.user);
+      }),
+      map(auth => auth.user)
     );
+  }
+
+  get accessToken(): string | null {
+    return sessionStorage.getItem(TOKEN_STORAGE_KEY);
   }
 
   logout(): void {
     sessionStorage.removeItem(STORAGE_KEY);
+    sessionStorage.removeItem(TOKEN_STORAGE_KEY);
     this.userSubject.next(null);
     this.router.navigate(['/login']);
   }
@@ -85,7 +96,7 @@ export class AuthService {
     return null;
   }
 
-  private toAuthUser(account: UserAccount): AuthUser {debugger
+  private toAuthUser(account: UserAccount): AuthUser {
     const role = VALID_ROLES.find(
       validRole => validRole.toLowerCase() === account.userRole.trim().toLowerCase()
     );
