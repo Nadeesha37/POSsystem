@@ -74,16 +74,24 @@ public sealed class SqlUserAccountRepository(
             */
             // Disabled database operation for now, returning a mock user account for testing purposes.
 
-            
+
             // Added mock user account with some authorized feature IDs
-            return new UserAccount
+            if (userName == "testuser" && password == "testpassword")
             {
-                AccountId = 1001,
-                UserName = "testuser",
-                UserRoleId = 1,
-                UserRole = "User",
-                AuthorizedFeatureIds = new int[] { 1, 2, 3 }
-            };
+                return new UserAccount
+                {
+                    AccountId = 1001,
+                    UserName = "testuser",
+                    UserRoleId = 1,
+                    UserRole = "User",
+                    AuthorizedFeatureIds = new int[] { 1, 2, 3 }
+                };
+            }
+            else
+            {
+                return null; // Invalid credentials
+            }
+
         }
         catch (OperationCanceledException)
         {

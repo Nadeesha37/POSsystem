@@ -1,4 +1,4 @@
-export type Role = 'Admin' | 'Manager' | 'Cashier';
+export type Role = 'Admin' | 'Manager' | 'Cashier' | 'User';
 
 export interface UserAccount {
   accountId: number;
@@ -6,6 +6,11 @@ export interface UserAccount {
   userRoleId: number;
   userRole: string;
   authorizedFeatureIds: number[];
+}
+
+export interface LoginResponse {
+  token: string;
+  userAccount: UserAccount;
 }
 
 export interface AuthUser extends UserAccount {
