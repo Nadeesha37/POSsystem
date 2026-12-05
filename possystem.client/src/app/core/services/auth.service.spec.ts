@@ -37,11 +37,14 @@ describe('AuthService', () => {
     expect(request.request.body).toEqual({ userName: 'admin', password: 'password' });
 
     request.flush({
-      accountId: 1,
-      userName: 'admin',
-      userRoleId: 10,
-      userRole: 'Admin',
-      authorizedFeatureIds: [1, 2]
+      token: 'test-token',
+      userAccount: {
+        accountId: 1,
+        userName: 'admin',
+        userRoleId: 10,
+        userRole: 'Admin',
+        authorizedFeatureIds: [1, 2]
+      }
     });
 
     expect(authenticatedUser!).toEqual(jasmine.objectContaining({
@@ -53,5 +56,6 @@ describe('AuthService', () => {
       username: 'admin',
       role: 'Admin'
     }));
+    expect(sessionStorage.getItem('accessToken')).toBe('test-token');
   });
 });

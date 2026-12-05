@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
 using POSsystem.Server.Models;
 using POSsystem.Server.Services;
 
@@ -6,16 +7,18 @@ namespace POSsystem.Server.Controllers;
 
 [ApiController]
 [Route("[controller]")]
+[AllowAnonymous]
 public sealed class LoginController(
     IAuthenticationService authenticationService,
+    IJwtTokenService jwtTokenService,
     ILogger<LoginController> logger) : ControllerBase
 {
     [HttpPost]
-    [ProducesResponseType(typeof(UserAccount), StatusCodes.Status200OK)]
+    [ProducesResponseType(typeof(LoginResponse), StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status400BadRequest)]
     [ProducesResponseType(StatusCodes.Status401Unauthorized)]
     [ProducesResponseType(StatusCodes.Status500InternalServerError)]
-    public async Task<ActionResult<UserAccount>> Login(
+    public async Task<ActionResult<LoginResponse>> Login(
         [FromBody] LoginRequest? request,
         CancellationToken cancellationToken)
     {
@@ -39,7 +42,11 @@ public sealed class LoginController(
                     Detail = "The supplied credentials are invalid.",
                     Status = StatusCodes.Status401Unauthorized
                 })
-                : Ok(account);
+                : Ok(new LoginResponse
+                {
+                    Token = jwtTokenService.CreateToken(account),
+                    UserAccount = account
+                });
         }
         catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
         {

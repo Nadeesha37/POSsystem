@@ -18,6 +18,8 @@ import { roleGuard } from './core/role.guard';
 import { ACCESS } from './core/models/user.model';
 import { RolesPermissionsComponent } from './features/roles-permissions/roles-permissions.component';
 import { BranchSettingsComponent } from './features/locations/branch-settings/branch-settings.component';
+import { UserSettingsComponent } from './features/user-settings/user-settings.component';
+
 
 const routes: Routes = [
 
@@ -71,6 +73,8 @@ const routes: Routes = [
         canActivate: [roleGuard],
         data: { roles: ACCESS.locations }
       },
+
+      { path: 'settings', component: UserSettingsComponent },
 
       { path: 'forbidden', component: ForbiddenComponent }
 
