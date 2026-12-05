@@ -1,29 +1,252 @@
-<section class="create-user-page">
-  <h1>Create User</h1>
+<div class="up-page">
 
-  <form #userForm="ngForm" (ngSubmit)="saveUser(userForm)">
-    <label for="user-name">Name</label>
-    <input id="user-name" name="name" type="text" [(ngModel)]="user.name" placeholder="Enter user name" required />
+  <p class="up-sub up-crumb">Users / New user</p>
+  <h1>Create user profile</h1>
+  <p class="up-sub up-lead">
+    Add a staff member and choose how they sign in. Fields marked
+    <span class="up-req">*</span> are required.
+  </p>
 
-    <label for="user-role">Role</label>
-    <input id="user-role" name="role" type="text" [(ngModel)]="user.role" placeholder="Enter role" required />
+  <div class="up-toast" *ngIf="message" role="status">{{ message }}</div>
 
-    <label for="user-email">Email</label>
-    <input id="user-email" name="email" type="email" [(ngModel)]="user.email" placeholder="Enter email" required email />
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+    <div class="up-layout">
 
-    <label for="user-phone">Phone</label>
-    <input id="user-phone" name="phone" type="tel" [(ngModel)]="user.phone" placeholder="Enter phone number" required />
+      <!-- ================= Left column ================= -->
+      <div class="up-main">
 
-    <label for="user-status">Status</label>
-    <select id="user-status" name="status" [(ngModel)]="user.status" required>
-      <option value="Active">Active</option>
-      <option value="Pending">Pending</option>
-      <option value="Inactive">Inactive</option>
-    </select>
+        <!-- Personal details -->
+        <section class="up-card">
+          <h2>Personal details</h2>
 
-    <div class="form-actions">
-      <button type="button" routerLink="/users">Cancel</button>
-      <button type="submit" [disabled]="userForm.invalid">Save User</button>
+          <div class="up-photo">
+            <div class="up-avatar">
+              <img *ngIf="photoUrl" [src]="photoUrl" alt="Profile photo preview">
+              <svg *ngIf="!photoUrl" width="96" height="96" viewBox="0 0 24 24" fill="none"
+                   stroke="#55655F" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 21c1-4 4-6 8-6s7 2 8 6"></path>
+              </svg>
+            </div>
+
+            <div>
+              <input #photoInput type="file" accept="image/png,image/jpeg" hidden
+                     (change)="onPhotoSelected($event)">
+              <button class="up-btn" type="button" (click)="photoInput.click()">Upload photo</button>
+              <button class="up-link" type="button" *ngIf="photoUrl" (click)="removePhoto()">Remove</button>
+              <span class="up-hint">JPG or PNG, up to 2 MB</span>
+              <span class="up-error" *ngIf="photoError">{{ photoError }}</span>
+            </div>
+          </div>
+
+          <div class="up-grid">
+            <label class="up-fld">
+              <span>First name <em>*</em></span>
+              <input type="text" formControlName="firstName" maxlength="40" autocomplete="off"
+                     placeholder="e.g. Tharindu" [class.up-invalid]="showError('firstName')">
+              <span class="up-error" *ngIf="showError('firstName')">{{ errorText('firstName') }}</span>
+            </label>
+
+            <label class="up-fld">
+              <span>Last name <em>*</em></span>
+              <input type="text" formControlName="lastName" maxlength="40" autocomplete="off"
+                     placeholder="e.g. Fernando" [class.up-invalid]="showError('lastName')">
+              <span class="up-error" *ngIf="showError('lastName')">{{ errorText('lastName') }}</span>
+            </label>
+          </div>
+
+          <div class="up-grid">
+            <label class="up-fld">
+              <span>Address 1 <em>*</em></span>
+              <input type="text" formControlName="address1" maxlength="60" autocomplete="off"
+                     placeholder="No." [class.up-invalid]="showError('address1')">
+              <span class="up-error" *ngIf="showError('address1')">{{ errorText('address1') }}</span>
+            </label>
+
+            <label class="up-fld">
+              <span>Address 2</span>
+              <input type="text" formControlName="address2" maxlength="60" autocomplete="off"
+                     placeholder="Street 1">
+            </label>
+          </div>
+
+          <div class="up-grid">
+            <label class="up-fld">
+              <span>Address 3</span>
+              <input type="text" formControlName="address3" maxlength="60" autocomplete="off"
+                     placeholder="Street 2">
+            </label>
+
+            <label class="up-fld">
+              <span>Address 4 <em>*</em></span>
+              <input type="text" formControlName="address4" maxlength="40" autocomplete="off"
+                     placeholder="City" [class.up-invalid]="showError('address4')">
+              <span class="up-error" *ngIf="showError('address4')">{{ errorText('address4') }}</span>
+            </label>
+          </div>
+
+          <div class="up-grid">
+            <label class="up-fld">
+              <span>Phone 1 <em>*</em></span>
+              <input type="tel" formControlName="phone1" maxlength="16" autocomplete="off"
+                     placeholder="Mobile" [class.up-invalid]="showError('phone1')">
+              <span class="up-error" *ngIf="showError('phone1')">{{ errorText('phone1') }}</span>
+            </label>
+
+            <label class="up-fld">
+              <span>Phone 2</span>
+              <input type="tel" formControlName="phone2" maxlength="16" autocomplete="off"
+                     placeholder="Land" [class.up-invalid]="showError('phone2')">
+              <span class="up-error" *ngIf="showError('phone2')">{{ errorText('phone2') }}</span>
+            </label>
+
+            <label class="up-fld">
+              <span>Email <em>*</em></span>
+              <input type="text" formControlName="email" maxlength="100" autocomplete="off"
+                     placeholder="name&#64;yourshop.com" [class.up-invalid]="showError('email')">
+              <span class="up-error" *ngIf="showError('email')">{{ errorText('email') }}</span>
+            </label>
+          </div>
+
+          <div class="up-grid">
+            <label class="up-fld">
+              <span>Postal code <em>*</em></span>
+              <input type="text" formControlName="postalCode" maxlength="10" autocomplete="off"
+                     placeholder="e.g. 0001" [class.up-invalid]="showError('postalCode')">
+              <span class="up-error" *ngIf="showError('postalCode')">{{ errorText('postalCode') }}</span>
+            </label>
+
+            <label class="up-fld">
+              <span>Designation</span>
+              <input type="text" formControlName="designation" maxlength="40" autocomplete="off"
+                     placeholder="Supervisor">
+            </label>
+
+            <label class="up-fld">
+              <span>Employee ID</span>
+              <input type="text" formControlName="employeeId" maxlength="20" autocomplete="off"
+                     placeholder="e.g. EMP-0042">
+            </label>
+          </div>
+        </section>
+
+        <!-- Role and location -->
+        <section class="up-card">
+          <h2>Role and location</h2>
+          <p class="up-sub">The role decides what this person can do.</p>
+
+          <div class="up-grid">
+            <label class="up-fld">
+              <span>Role <em>*</em></span>
+              <select formControlName="roleId" [class.up-invalid]="showError('roleId')">
+                <option [ngValue]="null" disabled>Select a role</option>
+                <option *ngFor="let r of roles" [ngValue]="r.id">{{ r.name }}</option>
+              </select>
+              <span class="up-error" *ngIf="showError('roleId')">{{ errorText('roleId') }}</span>
+              <span class="up-hint" *ngIf="selectedRole">
+                {{ selectedRole.description }}
+                <a routerLink="/roles-permissions" class="up-anchor">View permissions</a>
+              </span>
+            </label>
+
+            <fieldset class="up-fieldset">
+              <legend>Locations <em>*</em></legend>
+
+              <label class="up-chk" *ngFor="let b of branches">
+                <input type="checkbox" [checked]="isLocationSelected(b.id)" (change)="toggleLocation(b.id)">
+                {{ b.name }}
+              </label>
+
+              <span class="up-hint" *ngIf="branches.length === 0">No active branches available.</span>
+              <span class="up-error" *ngIf="showLocationError">Select at least one location</span>
+            </fieldset>
+          </div>
+        </section>
+
+        <!-- Sign-in -->
+        <section class="up-card">
+          <h2>Sign-in</h2>
+          <p class="up-sub">Set the temporary credentials for the user's first sign-in.</p>
+
+          <div class="up-grid">
+            <label class="up-fld">
+              <span>Username <em>*</em></span>
+              <input type="text" formControlName="username" maxlength="30" autocomplete="off"
+                     placeholder="e.g. tharindu.f" [class.up-invalid]="showError('username')">
+              <span class="up-error" *ngIf="showError('username')">{{ errorText('username') }}</span>
+            </label>
+
+            <div class="up-pass">
+              <label class="up-fld up-grow">
+                <span>Temporary password <em>*</em></span>
+                <input [type]="showPassword ? 'text' : 'password'" formControlName="password"
+                       maxlength="64" autocomplete="new-password" placeholder="At least 8 characters"
+                       [class.up-invalid]="showError('password')">
+                <span class="up-error" *ngIf="showError('password')">{{ errorText('password') }}</span>
+              </label>
+
+              <button class="up-btn" type="button" (click)="showPassword = !showPassword">
+                {{ showPassword ? 'Hide' : 'Show' }}
+              </button>
+              <button class="up-btn" type="button" (click)="generatePassword()">Generate</button>
+            </div>
+          </div>
+
+          <div class="up-checks">
+            <label class="up-chk">
+              <input type="checkbox" formControlName="requireNewPassword">
+              <span>
+                Require a new password at first sign-in
+                <small>Recommended, since you set the temporary password</small>
+              </span>
+            </label>
+
+            <label class="up-chk">
+              <input type="checkbox" formControlName="emailDetails">
+              <span>
+                Email sign-in details to this person
+                <small>Sent to the email address above</small>
+              </span>
+            </label>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ================= Right column ================= -->
+      <aside class="up-side">
+
+        <section class="up-card">
+          <div class="up-who">
+            <div class="up-initials">{{ initials }}</div>
+            <div>
+              <div class="up-who__name">{{ fullName || 'New user' }}</div>
+              <div class="up-sub">Not saved yet</div>
+            </div>
+          </div>
+
+          <div class="up-pv"><span>Role</span>{{ selectedRole ? selectedRole.name : 'Not selected' }}</div>
+          <div class="up-pv"><span>Stores</span>{{ selectedLocationNames }}</div>
+          <div class="up-pv"><span>Sign-in</span>Username and password</div>
+          <div class="up-pv"><span>Status</span>{{ form.value.isActive ? 'Active' : 'Inactive' }}</div>
+        </section>
+
+        <label class="up-chk">
+          <input type="checkbox" formControlName="isActive">
+          <span>
+            Account is active
+            <small>Turn off to create the profile but block sign-in</small>
+          </span>
+        </label>
+
+        <div class="up-alert" *ngIf="errorMessage" role="alert">{{ errorMessage }}</div>
+
+        <button class="up-btn up-btn--primary up-full" type="submit" [disabled]="saving">Create user</button>
+        <button class="up-btn up-full" type="button" (click)="cancel()">Cancel</button>
+
+      </aside>
+
     </div>
   </form>
-</section>
+
+</div>
