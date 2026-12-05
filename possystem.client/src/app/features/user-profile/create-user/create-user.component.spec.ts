@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { ReactiveFormsModule } from '@angular/forms';
+import { RouterTestingModule } from '@angular/router/testing';
 
 import { CreateUserComponent } from './create-user.component';
 
@@ -8,10 +10,10 @@ describe('CreateUserComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [CreateUserComponent]
-    })
-    .compileComponents();
-    
+      declarations: [CreateUserComponent],
+      imports: [ReactiveFormsModule, RouterTestingModule]
+    }).compileComponents();
+
     fixture = TestBed.createComponent(CreateUserComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
