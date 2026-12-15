@@ -7,7 +7,7 @@ import { AuthUser, LoginResponse, Role, UserAccount } from '../models/user.model
 
 const STORAGE_KEY = 'authUser';
 const TOKEN_STORAGE_KEY = 'accessToken';
-const VALID_ROLES: readonly Role[] = ['Admin', 'Manager', 'Cashier', 'User'];
+//const VALID_ROLES: readonly Role[] = ['Admin', 'Manager', 'Cashier', 'User'];
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -27,10 +27,10 @@ export class AuthService {
     return this.currentUser !== null;
   }
 
-  hasRole(...roles: Role[]): boolean {
+  /*hasRole(...roles: Role[]): boolean {
     const user = this.currentUser;
     return !!user && roles.includes(user.role);
-  }
+  }*/
 
 
   login(username: string, password: string): Observable<AuthUser> {
@@ -81,12 +81,8 @@ export class AuthService {
         u &&
         typeof u.accountId === 'number' &&
         typeof u.userName === 'string' &&
-        typeof u.userRoleId === 'number' &&
-        typeof u.userRole === 'string' &&
-        Array.isArray(u.authorizedFeatureIds) &&
-        typeof u.username === 'string' &&
-        typeof u.fullName === 'string' &&
-        VALID_ROLES.includes(u.role)
+        typeof u.userRoleId === 'number' &&        
+        Array.isArray(u.authorizedFeatureIds)
       ) {
         return u as AuthUser;
       }
@@ -96,20 +92,15 @@ export class AuthService {
     return null;
   }
 
-  private toAuthUser(account: UserAccount): AuthUser {
-    const role = VALID_ROLES.find(
-      validRole => validRole.toLowerCase() === account.userRole.trim().toLowerCase()
-    );
-
-    if (!role) {
-      throw new Error('INVALID_ACCOUNT_ROLE');
-    }
+  private toAuthUser(account: UserAccount): AuthUser {    
 
     return {
       ...account,
-      username: account.userName,
-      fullName: account.userName,
-      role
+      userName: account.userName,
+      accountId: account.accountId,
+      userRoleId: account.userRoleId,
+      authorizedFeatureIds: account.authorizedFeatureIds
+      
     };
   }
 }

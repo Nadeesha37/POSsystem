@@ -139,7 +139,7 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
 
   private filterByRole(items: MenuItem[]): MenuItem[] {
     return items
-      .filter(item => !item.roles || this.auth.hasRole(...item.roles))
+      .filter(item => !item.roles)
       .map(item =>
         item.children
           ? { ...item, children: this.filterByRole(item.children) }
