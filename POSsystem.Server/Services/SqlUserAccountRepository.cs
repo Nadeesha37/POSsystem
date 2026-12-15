@@ -83,7 +83,7 @@ public sealed class SqlUserAccountRepository(
                     AccountId = 1001,
                     UserName = "testuser",
                     UserRoleId = 1,
-                    UserRole = "User",
+                    UserRole = "Admin",
                     AuthorizedFeatureIds = new int[] { 1, 2, 3 }
                 };
             }

@@ -12,7 +12,7 @@ export const roleGuard: CanActivateFn = (route) => {
     return router.createUrlTree(['/login']);
   }
 
-  if (allowed.length === 0 || auth.hasRole(...allowed)) {
+  if (allowed.length === 0) {
     return true;
   }
 

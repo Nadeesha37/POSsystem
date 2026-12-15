@@ -19,13 +19,13 @@
 
       <button type="button"
               class="profile-button"
-              [attr.title]="user?.role"
+              [attr.title]="user?.userName"
               (click)="toggleProfileMenu()">
 
         <span class="material-icons">account_circle</span>
 
         <span class="profile-name">
-          {{ user?.fullName }}
+          {{ user?.userName }}
         </span>
 
       </button>
