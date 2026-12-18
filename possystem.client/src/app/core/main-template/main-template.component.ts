@@ -4,14 +4,12 @@ import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '../services/auth.service';
 import { IdleTimeoutService } from '../services/idle-timeout.service';
-import { ACCESS, Role } from '../models/user.model';
 
 interface MenuItem {
   label: string;
   icon: string;
   route?: string;
-  roles?: Role[];
-  collapsible?: boolean;      
+  collapsible?: boolean;
   children?: MenuItem[];
 }
 
@@ -22,7 +20,8 @@ interface MenuItem {
 })
 export class MainTemplateComponent implements OnInit, OnDestroy {
 
-  private readonly allMenuItems: MenuItem[] = [
+  // Role walata anuwa filter karana eka ain kala. Okkoma links okkotama penenawa.
+  readonly menuItems: MenuItem[] = [
     {
       label: 'Dashboard',
       icon: 'dashboard',
@@ -31,7 +30,6 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
     {
       label: 'Users',
       icon: 'groups',
-      roles: ACCESS.users,
       children: [
         {
           label: 'User List',
@@ -48,13 +46,11 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
     {
       label: 'Reports',
       icon: 'assessment',
-      route: '/reports',
-      roles: ACCESS.reports
+      route: '/reports'
     },
     {
       label: 'Locations',
       icon: 'location_on',
-      roles: ACCESS.locations,
       collapsible: true,
       children: [
         { label: 'Branch Settings', icon: 'store', route: '/locations/branch-settings' },
@@ -65,25 +61,20 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
     {
       label: 'Roles & Permissions',
       icon: 'admin_panel_settings',
-      route: '/roles-permissions',
-      roles: ACCESS.roles
+      route: '/roles-permissions'
     }
   ];
 
-  menuItems: MenuItem[];
-
   profileMenuOpen = false;
 
-  expanded = new Set<string>();           
+  expanded = new Set<string>();
   private routeSub?: Subscription;
 
   constructor(
     private auth: AuthService,
     private idle: IdleTimeoutService,
     private router: Router
-  ) {
-    this.menuItems = this.filterByRole(this.allMenuItems);
-  }
+  ) {}
 
   get user() {
     return this.auth.currentUser;
@@ -92,7 +83,6 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
   ngOnInit(): void {
     this.idle.start();
 
-    
     this.openActiveGroup(this.router.url);
     this.routeSub = this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
@@ -114,7 +104,6 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
     this.auth.logout();
   }
 
-
   isOpen(menu: MenuItem): boolean {
     return !menu.collapsible || this.expanded.has(menu.label);
   }
@@ -135,15 +124,5 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
         this.expanded.add(item.label);
       }
     }
-  }
-
-  private filterByRole(items: MenuItem[]): MenuItem[] {
-    return items
-      .filter(item => !item.roles)
-      .map(item =>
-        item.children
-          ? { ...item, children: this.filterByRole(item.children) }
-          : item
-      );
   }
 }

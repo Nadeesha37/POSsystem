@@ -14,8 +14,6 @@ import { ForbiddenComponent } from './features/forbidden/forbidden.component';
 
 import { authGuard } from './core/auth.guard';
 import { guestGuard } from './core/guest.guard';
-import { roleGuard } from './core/role.guard';
-import { ACCESS } from './core/models/user.model';
 import { RolesPermissionsComponent } from './features/roles-permissions/roles-permissions.component';
 import { BranchSettingsComponent } from './features/locations/branch-settings/branch-settings.component';
 import { UserSettingsComponent } from './features/user-settings/user-settings.component';
@@ -37,42 +35,17 @@ const routes: Routes = [
 
       { path: 'dashboard', component: DashboardComponent },
 
-      {
-        path: 'users',
-        component: UserListComponent,
-        canActivate: [roleGuard],
-        data: { roles: ACCESS.users }
-      },
+      { path: 'users', component: UserListComponent },
 
-      {
-        path: 'users/create',
-        component: CreateUserComponent,
-        canActivate: [roleGuard],
-        data: { roles: ACCESS.users }
-      },
+      { path: 'users/create', component: CreateUserComponent },
 
-      {
-        path: 'reports',
-        component: LoginDtlRptComponent,
-        canActivate: [roleGuard],
-        data: { roles: ACCESS.reports }
-      },
+      { path: 'reports', component: LoginDtlRptComponent },
 
-      {
-        path: 'roles-permissions',
-        component: RolesPermissionsComponent,
-        canActivate: [roleGuard],
-        data: { roles: ACCESS.roles }
-      },
+      { path: 'roles-permissions', component: RolesPermissionsComponent },
 
       { path: 'locations', redirectTo: 'locations/branch-settings', pathMatch: 'full' },
 
-      {
-        path: 'locations/branch-settings',
-        component: BranchSettingsComponent,
-        canActivate: [roleGuard],
-        data: { roles: ACCESS.locations }
-      },
+      { path: 'locations/branch-settings', component: BranchSettingsComponent },
 
       { path: 'settings', component: UserSettingsComponent },
 
@@ -89,4 +62,4 @@ const routes: Routes = [
   imports: [RouterModule.forRoot(routes)],
   exports: [RouterModule]
 })
-export class AppRoutingModule { }{ }
+export class AppRoutingModule { }
