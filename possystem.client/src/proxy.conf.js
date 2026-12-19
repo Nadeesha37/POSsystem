@@ -5,8 +5,8 @@ const target = env["services__possystem-server__https__0"] ?? 'https://localhost
 const PROXY_CONFIG = [
   {
     context: [
-      "/weatherforecast",
-        "/Login",
+      "/Login",
+      "/Authorize",
     ],
     target,
     secure: false

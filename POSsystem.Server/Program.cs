@@ -10,8 +10,11 @@ builder.AddServiceDefaults();
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddAuthorization();
 builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 builder.Services.AddScoped<IUserAccountRepository, SqlUserAccountRepository>();
+builder.Services.AddScoped<IMenuItemsService, MenuItemsService>();
+builder.Services.AddScoped<IMenuItemsRepository, SqlMenuItemsRepository>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
 builder.Services.Configure<JwtOptions>(builder.Configuration.GetSection("Jwt"));
 var jwtOptions = builder.Configuration.GetSection("Jwt").Get<JwtOptions>()

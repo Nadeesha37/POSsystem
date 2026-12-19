@@ -1,6 +1,1 @@
 @POSsystem.Server_HostAddress = http://localhost:5155
-
-GET {{POSsystem.Server_HostAddress}}/weatherforecast/
-Accept: application/json
-
-###

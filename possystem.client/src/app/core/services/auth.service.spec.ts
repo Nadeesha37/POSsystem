@@ -42,8 +42,7 @@ describe('AuthService', () => {
         accountId: 1,
         userName: 'admin',
         userRoleId: 10,
-        userRole: 'Admin',
-        authorizedFeatureIds: [1, 2]
+        userRole: 'Admin'        
       }
     });
 
@@ -52,7 +51,6 @@ describe('AuthService', () => {
       userName: 'admin',
       userRoleId: 10,
       userRole: 'Admin',
-      authorizedFeatureIds: [1, 2],
       username: 'admin',
       role: 'Admin'
     }));

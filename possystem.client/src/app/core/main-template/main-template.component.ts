@@ -4,14 +4,8 @@ import { Subscription } from 'rxjs';
 import { filter } from 'rxjs/operators';
 import { AuthService } from '../services/auth.service';
 import { IdleTimeoutService } from '../services/idle-timeout.service';
-
-interface MenuItem {
-  label: string;
-  icon: string;
-  route?: string;
-  collapsible?: boolean;
-  children?: MenuItem[];
-}
+import { MenuItem } from '../models/user.model';
+import { AuthorizeService } from '../services/authorize.service';
 
 @Component({
   selector: 'app-main-template',
@@ -20,50 +14,8 @@ interface MenuItem {
 })
 export class MainTemplateComponent implements OnInit, OnDestroy {
 
-  // Role walata anuwa filter karana eka ain kala. Okkoma links okkotama penenawa.
-  readonly menuItems: MenuItem[] = [
-    {
-      label: 'Dashboard',
-      icon: 'dashboard',
-      route: '/dashboard'
-    },
-    {
-      label: 'Users',
-      icon: 'groups',
-      children: [
-        {
-          label: 'User List',
-          icon: 'supervisor_account',
-          route: '/users'
-        },
-        {
-          label: 'Add User',
-          icon: 'contact_page',
-          route: '/users/create'
-        }
-      ]
-    },
-    {
-      label: 'Reports',
-      icon: 'assessment',
-      route: '/reports'
-    },
-    {
-      label: 'Locations',
-      icon: 'location_on',
-      collapsible: true,
-      children: [
-        { label: 'Branch Settings', icon: 'store', route: '/locations/branch-settings' },
-        // { label: 'Add Branch', icon: 'add_business', route: '/locations/add-branch' },
-        // { label: 'Add Department', icon: 'account_tree', route: '/locations/add-department' }
-      ]
-    },
-    {
-      label: 'Roles & Permissions',
-      icon: 'admin_panel_settings',
-      route: '/roles-permissions'
-    }
-  ];
+  readonly menuItems: MenuItem[] = [];
+  menuLoadError: string | null = null;
 
   profileMenuOpen = false;
 
@@ -73,6 +25,7 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
   constructor(
     private auth: AuthService,
     private idle: IdleTimeoutService,
+    private authorize: AuthorizeService,
     private router: Router
   ) {}
 
@@ -82,8 +35,8 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.idle.start();
+    this.loadMenuItems();
 
-    this.openActiveGroup(this.router.url);
     this.routeSub = this.router.events
       .pipe(filter((e): e is NavigationEnd => e instanceof NavigationEnd))
       .subscribe(e => this.openActiveGroup(e.urlAfterRedirects));
@@ -124,5 +77,17 @@ export class MainTemplateComponent implements OnInit, OnDestroy {
         this.expanded.add(item.label);
       }
     }
+  }
+  private loadMenuItems(): void {
+    this.authorize.getMenueItems().subscribe({
+      next: menuItems => {
+        this.menuItems.splice(0, this.menuItems.length, ...menuItems);
+        this.menuLoadError = null;
+        this.openActiveGroup(this.router.url);
+      },
+      error: () => {
+        this.menuLoadError = 'Unable to load the navigation menu. Please try again later.';
+      }
+    });
   }
 }

@@ -26,10 +26,7 @@ public sealed class JwtTokenService(IOptions<JwtOptions> options) : IJwtTokenSer
             new(ClaimTypes.NameIdentifier, account.AccountId.ToString()),
             new(ClaimTypes.Name, account.UserName),
             new(ClaimTypes.Role, account.UserRole)
-        };
-
-        claims.AddRange(account.AuthorizedFeatureIds.Select(
-            featureId => new Claim("feature", featureId.ToString())));
+        };        
 
         var credentials = new SigningCredentials(
             new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtOptions.Key)),

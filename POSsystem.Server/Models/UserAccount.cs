@@ -8,7 +8,5 @@ public sealed class UserAccount
 
     public int UserRoleId { get; init; }
 
-    public string UserRole { get; init; } = string.Empty;
-
-    public IReadOnlyList<int> AuthorizedFeatureIds { get; init; } = Array.Empty<int>();
+    public string UserRole { get; init; } = string.Empty;    
 }

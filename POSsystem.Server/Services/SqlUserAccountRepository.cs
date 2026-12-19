@@ -68,8 +68,7 @@ public sealed class SqlUserAccountRepository(
                 AccountId = account.AccountId,
                 UserName = account.UserName,
                 UserRoleId = account.UserRoleId,
-                UserRole = account.UserRole,
-                AuthorizedFeatureIds = featureIds.Order().ToArray()
+                UserRole = account.UserRole                
             };
             */
             // Disabled database operation for now, returning a mock user account for testing purposes.
@@ -83,8 +82,7 @@ public sealed class SqlUserAccountRepository(
                     AccountId = 1001,
                     UserName = "testuser",
                     UserRoleId = 1,
-                    UserRole = "Admin",
-                    AuthorizedFeatureIds = new int[] { 1, 2, 3 }
+                    UserRole = "Admin"                    
                 };
             }
             else
