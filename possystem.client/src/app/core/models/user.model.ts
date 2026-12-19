@@ -3,8 +3,8 @@ export type Role = 'Admin' | 'Manager' | 'Cashier' | 'User';
 export interface UserAccount {
   accountId: number;
   userName: string;
-  userRoleId: number;  
-  authorizedFeatureIds: number[];
+  userRoleId: number;
+  UserRole:string;  
 }
 
 export interface LoginResponse {
@@ -15,8 +15,16 @@ export interface LoginResponse {
 export interface AuthUser extends UserAccount {
   accountId: number;
   userName: string;
-  userRoleId: number;  
-  authorizedFeatureIds: number[];
+  userRoleId: number;
+  UserRole:string;  
+}
+
+export interface MenuItem {
+  label: string;
+  icon: string;
+  route?: string;
+  collapsible?: boolean;
+  children?: MenuItem[];
 }
 
 export const ACCESS = {

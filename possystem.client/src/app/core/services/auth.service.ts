@@ -81,8 +81,8 @@ export class AuthService {
         u &&
         typeof u.accountId === 'number' &&
         typeof u.userName === 'string' &&
-        typeof u.userRoleId === 'number' &&        
-        Array.isArray(u.authorizedFeatureIds)
+        typeof u.userRoleId === 'number' &&
+        typeof u.userRole === 'string'        
       ) {
         return u as AuthUser;
       }
@@ -99,8 +99,7 @@ export class AuthService {
       userName: account.userName,
       accountId: account.accountId,
       userRoleId: account.userRoleId,
-      authorizedFeatureIds: account.authorizedFeatureIds
-      
+      UserRole: account.UserRole 
     };
   }
 }

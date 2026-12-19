@@ -76,7 +76,7 @@
 /* ================= SIDEBAR ================= */
 
 .sidebar {
-  width: 240px;
+  width: auto;
   flex-shrink: 0;
   background: #ffffff;
   border-right: 1px solid #e5e7eb;
@@ -85,6 +85,11 @@
 
 .main-navigation {
   padding: 16px 12px;
+}
+
+.menu-load-error {
+  padding: 12px;
+  color: #b91c1c;
 }
 
 .menu-item,

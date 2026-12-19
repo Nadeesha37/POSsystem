@@ -62,10 +62,14 @@
 
       <nav class="main-navigation">
 
+        <p *ngIf="menuLoadError" class="menu-load-error" role="alert">
+          {{ menuLoadError }}
+        </p>
+
         <ng-container *ngFor="let menu of menuItems">
 
           <!-- Menu without children -->
-          <a *ngIf="!menu.children"
+          <a *ngIf="!menu.children?.length"
              class="menu-item"
              [routerLink]="menu.route"
              routerLinkActive="active"
@@ -83,7 +87,7 @@
 
 
           <!-- Menu with children -->
-          <div *ngIf="menu.children"
+          <div *ngIf="menu.children?.length"
                class="menu-group">
 
             <div class="menu-item menu-parent"

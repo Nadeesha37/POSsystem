@@ -229,7 +229,7 @@ export class CreateUserComponent implements OnInit, OnDestroy {
         next: user => {
           this.form.markAsPristine();
           this.showMessage(`User ${user.firstName} ${user.lastName} created`);
-          this.navigateTimer = setTimeout(() => this.router.navigate(['/users']), 1200);
+          this.navigateTimer = setTimeout(() => this.router.navigate(['/dashboard']), 1200);
         },
         error: (e: Error) => {
           this.saving = false;
@@ -240,7 +240,7 @@ export class CreateUserComponent implements OnInit, OnDestroy {
 
   cancel(): void {
     if (this.form.dirty && !confirm('You have unsaved changes. Discard them?')) return;
-    this.router.navigate(['/users']);
+    this.router.navigate(['/dashboard']);
   }
 
   private showMessage(text: string): void {
