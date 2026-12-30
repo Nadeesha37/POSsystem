@@ -1,5 +1,7 @@
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable, of, throwError } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 
 export interface NewUserInput {
   firstName: string;
@@ -24,30 +26,44 @@ export interface NewUserInput {
   photoUrl: string | null;
 }
 
-export interface UserProfile extends NewUserInput {
+// Backend eken enne password nathuwa
+export interface CreatedUser {
   id: number;
+  firstName: string;
+  lastName: string;
+  email: string;
+  username: string;
+  roleId: number;
+  locationIds: number[];
+  isActive: boolean;
 }
 
-// BACKEND eka awama array eka ain karala, createUser eka HttpClient call ekakata wenas karanna.
-// Method name saha return type (Observable) ehemmama thiyena nisa component eka wenas wenna oni na.
 @Injectable({ providedIn: 'root' })
 export class UserProfileService {
-  private users: UserProfile[] = [];
-  private nextId = 1;
+  private readonly url = '/UserProfile';
 
-  createUser(input: NewUserInput): Observable<UserProfile> {
-    const username = input.username.trim().toLowerCase();
-    const email = input.email.trim().toLowerCase();
+  constructor(private http: HttpClient) {}
 
-    if (this.users.some(u => u.username.toLowerCase() === username)) {
-      return throwError(() => new Error('This username is already taken'));
+  createUser(input: NewUserInput): Observable<CreatedUser> {
+    return this.http.post<CreatedUser>(this.url, input).pipe(
+      catchError((error: HttpErrorResponse) =>
+        throwError(() => new Error(this.toMessage(error)))
+      )
+    );
+  }
+
+  private toMessage(error: HttpErrorResponse): string {
+    if (error.status === 0) {
+      return 'Cannot reach the server. Please try again.';
     }
-    if (this.users.some(u => u.email.toLowerCase() === email)) {
-      return throwError(() => new Error('A user with this email already exists'));
+    if (error.status === 409) {
+      return error.error?.detail ?? 'This user already exists';
     }
-
-    const user: UserProfile = { ...input, id: this.nextId++ };
-    this.users.push(user);
-    return of({ ...user });
+    if (error.status === 400) {
+      const errors = error.error?.errors as Record<string, string[]> | undefined;
+      const first = errors ? Object.values(errors)[0]?.[0] : null;
+      return first ?? 'Please check the entered details';
+    }
+    return 'Could not create the user. Please try again.';
   }
 }
